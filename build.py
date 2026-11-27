@@ -30,6 +30,7 @@ def page(path, title, desc, body, og="images/home-1.jpg"):
 <link rel="preload" href="/fonts/lato-400.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#151515">
 </head>
 <body>

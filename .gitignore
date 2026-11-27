@@ -1,1 +1,2 @@
-_src/
+_src/*
+!_src/privacy.txt

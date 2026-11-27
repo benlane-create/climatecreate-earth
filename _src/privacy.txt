@@ -1,0 +1,56 @@
+
+Privacy policy
+This Privacy Notice aims to give you information on how we collect and process your Personal Data through your use of this Website. Note that this Website is not intended for children and we do not knowingly collect data relating to children (defined as those under the age of 18 years).
+CLIMATE CREATE LIMITED 
+Collectively referred to as " the Company", "We", "Us" or "Our" in this Privacy Notice is the Data Controller and responsible for your Personal Data and is responsible for maintaining this Website (URL: https://www.climatecreate.earth). The Company is registered in England & Wales (Company no. 15480784).
+PERSONAL DATA WE COLLECT ABOUT YOU
+Personal Data, or personal information, means any information about an individual from which that person can be identified. We may collect, use, store and transfer different kinds of Personal Data about you which we have grouped together follows:
+Identity Data includes: First Name, Last Name, Username, Title.
+Contact Data includes: Email, Phone Number.
+Technical Data includes: IP Address, Browser Type, Device Type and Operating System, which our hosting provider may log when you visit this Website.
+We do not collect any Special Categories of Personal Data about you (this includes details about your race or ethnicity, religious or philosophical beliefs, sex life, sexual orientation, political opinions, trade union membership, information about your health and genetic and biometric data). Nor do we collect any information about criminal convictions and offences.
+HOW WE COLLECT YOUR PERSONAL DATA 
+We collect Personal Data from and about you when filling in forms or by corresponding with us by email . This includes Personal Data you provide when you:
+Complete a Website Contact Us form; 
+Sign up to Press Start!, our startup support programme; or 
+Request information about our services.
+HOW WE USE YOUR PERSONAL DATA
+We will only use your Personal Data when the law allows us to. Most commonly, we will use your Personal Data in the following circumstances:
+Consent: This means processing your data based on your explicit and voluntary agreement. We will only process your personal information for specific purposes that we have clearly explained to you. You have the right to give or withhold your consent freely, and you can withdraw your consent at any time.
+Legitimate interest: This means the interest of our business in conducting and managing our business to enable us to give you the best service, product and the most secure experience. We make sure we consider and balance any potential impact on you (both positive and negative) and your rights before we process your Personal Data for our legitimate interests.
+Legal or regulatory obligation: This means processing your Personal Data where it is necessary for compliance with a legal or regulatory obligation that we are subject to.
+PURPOSES FOR WHICH WE WILL USE YOUR PERSONAL DATA
+We have set out below a description of all the ways we may use your Personal Data, with the legal bases we rely on to do so. Note that we may process your Personal Data for more than one lawful ground depending on the specific purpose for which the data is used. The ways we may use your Personal Data (detailing Purpose: Method / Type of data / Lawful basis) are:
+User Engagement: You complete and we respond to a Contact Us form / Identity and Contact information / Legitimate interests
+Client Engagement: Enter contract for our products or services / Identity and Contact information / Contractual necessity
+Customer Support: To provide assistance and resolve issues / Identity and Contact information, communication history / Legitimate interests
+Marketing Communications: To send promotional emails and newsletters / Identity and Contact information / Consent
+Security: To protect against fraud and unauthorised access / IP address, device information / Legal obligation or Legitimate interests
+Compliance and Legal Requirements: To comply with legal obligations and handle disputes / Various personal data relevant to the specific requirement / Legal obligation
+WHO WE SHARE YOUR PERSONAL DATA WITH
+Our role in receiving and managing your Personal Data is as a Data Controller, which means that it is our responsibility to decide the purpose of using your Personal Data, manage how your data is processed, ensure compliance with data protection laws, and establish privacy policies.
+In order to provide our services, in some instances we may have to share some of your Personal Data with third-party Data Processors which process data on our behalf. A Processor’s responsibilities are to perform data services for a Controller and act according to a Controller's instructions. The responsibility for the purpose, management and compliance of the data remains with the Data Controller at all times.
+The third-party services we use to run this Website and handle your data are: GitHub Pages (website hosting, which may log IP addresses and browser details of visitors); Cloudflare (domain name system services); Web3Forms (which receives the details you enter in our contact and Press Start! forms and passes them to us by email); Google Workspace (our email, where those messages are received and stored); and Calendly (if you choose to book a meeting, Calendly collects the details you enter under its own privacy policy).
+The types of organisation with which we may share your Personal Data include: Vendors that supply goods and services, Contractors hired for specific projects or tasks, Consultants providing specialised advice or services, and Clients using our products or services. In all cases, we require third-parties to respect the security of your Personal Data and to treat it in accordance with the law. We do not allow our third-party service providers to use your Personal Data for their own purposes and only permit them to process your Personal Data for specified purposes and in accordance with our instructions.
+COOKIES AND ANALYTICS
+This Website does not use analytics or advertising cookies, and does not set any cookies of its own. Fonts are hosted on this Website rather than loaded from a third party. If you follow a link to a third-party service such as Calendly, that service may set its own cookies, which are governed by its own policy. You can set your browser to refuse all or some cookies, or to alert you when Websites set or access cookies.
+CHANGE OF PURPOSE
+We will only use your Personal Data for the intended purposes for which it is collected unless we reasonably consider that we need to use it for another reason and that reason is compatible with the original purpose. If we need to use your Personal Data for an unrelated purpose, we will notify you and we will explain the legal basis which allows us to do so.
+DATA RETENTION
+We will only retain your Personal Data for as long as necessary to fulfil the purposes we collected it for, including for the purposes of satisfying any legal, accounting, or reporting requirements. 
+To determine the appropriate retention period for Personal Data, we consider the amount, nature, and sensitivity of the Personal Data, the potential risk of harm from unauthorised use or disclosure of your Personal Data, the purposes for which we process your Personal Data and whether we can achieve those purposes through other means, and the applicable legal requirements.
+In some circumstances we may anonymise your Personal Data (so that it can no longer be associated with you) for research or statistical purposes in which case we may use this information indefinitely without further notice to you.
+YOUR LEGAL RIGHTS
+Unless subject to an exemption under the data protection laws, you have the following Data Subject Access Rights (DSARs) with respect to your Personal Data: 
+The right to request a copy of the Personal Data which we hold about you;
+The right to request that we correct any Personal Data if it is found to be inaccurate or out of date;
+The right to request your Personal Data is erased where it is no longer necessary to retain such data;
+The right to withdraw your consent to the processing at any time, where consent was the lawful basis for processing your data; 
+The right to request that we provide you with your Personal Data and where possible, to transmit that data directly to another Data Controller;
+The right, where there is a dispute in relation to the accuracy or processing of your Personal Data, to request a restriction is placed on further processing;
+The right to object to our processing of Personal Data, direct marketing or processing for the purposes of scientific, historical research and statistics.
+TIME LIMIT TO RESPOND
+We try to respond to all legitimate requests within 30 days. Occasionally it may take us longer if your request is particularly complex or you have made a number of requests. In this case, we will notify you and keep you updated.
+IF YOU WANT TO CONTACT US
+To exercise all relevant rights, queries or complaints in relation to this policy or any other data protection matter between you and us, please contact our Data Protection Officer via email at benlane@climatecreate.earth.
+This version of the Privacy Policy was last updated on 27/11/2026. 
