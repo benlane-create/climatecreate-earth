@@ -4,12 +4,14 @@ ROOT = pathlib.Path(__file__).parent
 SITE = "https://www.climatecreate.earth"
 CAL = "https://calendly.com/benlane-climatecreate/30min"
 NAV = [("about-us/", "About us"), ("press-start/", "Press Start!"), ("founder-focus/", "Founder Focus"),
-       ("reviews/", "Reviews"), ("contact/", "Contact"), ("privacy/", "Privacy")]
+       ("reviews/", "Reviews"), ("contact/", "Contact")]
+FOOT = [("", "Home")] + NAV + [("privacy/", "Privacy")]
+KEY = "YOUR_WEB3FORMS_ACCESS_KEY"
 
 
 def page(path, title, desc, body, og="images/home-1.jpg"):
-    nav = "".join('<a href="/%s"%s>%s</a>' % (u, ' class="active"' if u == path else "", n) for u, n in NAV)
-    foot = "".join('<a href="/%s">%s</a>' % (u, n) for u, n in [("", "Home")] + NAV)
+    def links(items):
+        return "".join('<a href="/%s"%s>%s</a>' % (u, ' class="active"' if u == path else "", n) for u, n in items)
     out = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -25,104 +27,98 @@ def page(path, title, desc, body, og="images/home-1.jpg"):
 <meta property="og:url" content="{SITE}/{path}">
 <meta property="og:image" content="{SITE}/{og}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/lato-400.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <link rel="icon" href="/favicon.png">
 <meta name="theme-color" content="#151515">
 </head>
 <body>
 <header class="site-header"><div class="header-inner">
-<a class="brand" href="/"><img src="/images/logo.png" alt="Climate Create" width="182" height="44"></a>
+<a class="brand" href="/"><img src="/images/logo.png" alt="Climate Create" width="207" height="50"></a>
 <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu"><label for="nav-toggle" class="burger" aria-hidden="true">&#9776;</label>
-<nav class="site-nav">{nav}</nav>
+<nav class="site-nav">{links(NAV)}</nav>
 </div></header>
 <main>
 {body}
 </main>
-<footer class="site-footer"><div class="wrap"><nav>{foot}</nav><p>&copy; Copyright 2026 Climate Create Limited &middot; Registered in England &amp; Wales, company no. 15480784</p></div></footer>
+<footer class="site-footer"><div class="wrap"><nav>{links(FOOT)}</nav><p>&copy; Copyright 2026</p></div></footer>
 </body></html>"""
     p = ROOT / path / "index.html"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(out, encoding="utf8")
 
 
-def btn(b, secondary=False):
-    return '<a class="btn%s" href="%s">%s</a> ' % (" btn-secondary" if secondary else "", b[0], b[1]) if b else ""
+def btn(href, label):
+    return '<a class="btn" href="%s">%s</a>' % (href, label)
 
 
-def split(h, text, img, alt, b=None, flip=False):
-    return ('<section><div class="wrap split%s"><div>%s%s<p>%s</p></div>'
-            '<img src="/images/%s" alt="%s" loading="lazy"></div></section>') % (" flip" if flip else "", h, text, btn(b), img, alt)
+def sec(txt, img=None, alt="", side="right"):
+    """One content band: text plus an optional rounded image on the given side."""
+    if not img:
+        return '<section class="sec"><div class="wrap"><div class="row solo"><div class="txt">%s</div></div></div></section>' % txt
+    im = '<img src="/images/%s" alt="%s" loading="lazy">' % (img, alt)
+    cls = "img-left" if side == "left" else "img-right"
+    t = '<div class="txt">%s</div>' % txt
+    return '<section class="sec"><div class="wrap"><div class="row %s">%s%s</div></div></section>' % (cls, im + t if side == "left" else t + im, "")
 
 
-def hero(h1, lede, b=None):
-    return '<section class="hero"><div class="wrap"><h1>%s</h1><p class="lede">%s</p><p>%s</p></div></section>' % (h1, lede, btn(b))
-
-
-def cards(items):
-    return '<div class="grid4">' + "".join(
-        '<div class="card"><p class="step">Session %s</p><h3>%s</h3><p>%s</p></div>' % i for i in items) + "</div>"
+def sessions(items):
+    out = ""
+    for head, bullets in items:
+        out += "<p>%s</p><ul>%s</ul>" % (head, "".join("<li>%s</li>" % b for b in bullets))
+    return out
 
 
 # ---- Home
-page("", "Climate Create | Supporting clean tech startups",
-     "Climate Create helps emerging clean tech and climate-focused startups build investor-ready businesses. Led by the co-founder of Zapmap.",
-     '''<section class="hero"><div class="wrap split"><div>
-<p class="eyebrow">Climate Create</p><h1>Supporting clean tech startups</h1>
-<p class="lede">We help emerging clean tech and climate-focused startups build investor-ready businesses. Led by the co-founder of Zapmap, we provide support on product, early customers and growth.</p>
-<p><a class="btn" href="/about-us/">Learn more about us</a></p></div>
-<img src="/images/home-1.jpg" alt="Europe at night seen from space"></div></section>'''
-     + split("<h2>Our clients</h2>", "<p>We work with startups from ideation, product development and seed funding through to team building and Series A. We also partner with impact investors and accelerators.</p>",
-             "home-2.jpg", "Earth seen from orbit", ("/reviews/", "Read our client reviews"))
-     + split("<h2>Our services</h2>", "<p>Product strategy, business model design and customer development, plus ongoing market analysis, go-to-market strategy and team building.</p>",
-             "home-3.jpg", "City lights seen from orbit", ("/press-start/", "Press Start!"), True))
+page("", "Climate Create", "We help emerging clean tech and climate-focused startups build investor-ready businesses.",
+     sec("<h1>Supporting clean tech startups</h1><p>We help emerging clean tech and climate-focused startups build investor-ready businesses.</p><p>Led by the co-founder of Zapmap, we provide the support that new clean tech ventures need to develop product, engage with early customers, and grow into mature businesses.</p>" + btn("/about-us/", "Learn more about us"), "home-1.jpg", "Europe at night seen from space")
+     + sec("<h2>Our clients</h2><p>We work with startups at early stages of the company lifecycle from early ideation, product development and seed funding through to team building and securing Series A.</p><p>We also partner with impact investors and accelerators looking to assess or strengthen high-potential clean tech ventures within their portfolios.</p>" + btn("/reviews/", "Read our client reviews"), "home-2.jpg", "A team of founders taking a group selfie", "left")
+     + sec("<h2>Our services</h2><p>Climate Create provides everything startups need for early-stage positioning and growth including product strategy, business model design and customer development.</p><p>We also provide ongoing support including market analysis, go-to-market strategy and team building to ensure your early venture is built for long-term sustainable growth.</p>" + btn("/press-start/", "Press Start!"), "home-3.jpg", "People working together on laptops"))
 
 # ---- About
-team = [("ben-lane.jpg", "Dr Ben Lane", "Founder, CEO &middot; Clean Tech Entrepreneur &amp; Zero Carbon Specialist"),
-        ("fidal-bashir.jpg", "Dr Fidal Bashir", "Clean Tech Consultant &middot; Chemical Engineer &amp; Clean Tech Advisor"),
-        ("guillaume-lane.png", "Guillaume Lane", "Sustainability Consultant &middot; Climate Policy &amp; Transformation Expert")]
-tc = "".join('<div class="card person"><img src="/images/%s" alt="%s" loading="lazy"><h3>%s</h3><p class="role">%s</p></div>' % (i, n, n, r) for i, n, r in team)
-page("about-us/", "About | Climate Create",
-     "We partner with clean tech startups at critical growth milestones, from early-stage ventures to scale-ups.",
-     hero("We partner with clean tech startups at critical growth milestones",
-          "Early-stage ventures and scale-ups: product development, early customer engagement, business model design, and revenue and scaling.")
-     + '<section><div class="wrap"><h2>Our team</h2><div class="grid3">%s</div></div></section>' % tc
-     + '<section><div class="wrap narrow"><h2>Ben Lane, founder</h2><p>Ben co-founded Zapmap in 2010, served as its CTO, and helped it scale to Series A. He has two decades of experience in technology and decarbonisation, with a focus on EV transport electrification.</p><p>'
-     + btn(("/contact/", "Get in touch")) + btn(("/free-session/", "Book a free intro session"), True) + "</p></div></section>")
+team = [("ben-lane.jpg", "Dr Ben Lane", "Founder, CEO", "Clean Tech Entrepreneur &amp; Zero Carbon Specialist"),
+        ("fidal-bashir.jpg", "Dr Fidal Bashir", "Clean Tech Consultant", "Chemical Engineer &amp; Clean Tech Advisor"),
+        ("guillaume-lane.png", "Guillaume Lane", "Sustainability Consultant", "Climate Policy &amp; Transformation Expert")]
+tc = "".join('<div class="card"><img src="/images/%s" alt="%s"><h3>%s</h3><p class="role">%s</p><p>%s</p></div>' % (i, n, n, r, d) for i, n, r, d in team)
+page("about-us/", "About | Climate Create", "We partner with clean tech startups at critical growth milestones.",
+     sec("<h1>About Climate Create</h1><p>We partner with clean tech startups at critical growth milestones: early-stage ventures developing breakthrough solutions and scale-ups preparing for market growth.</p><p>Our services include product development, early customer engagement, business model design and everything you need to create revenues and scale successfully.</p>" + btn("/contact/", "Get in touch"), "home-1.jpg", "Europe at night seen from space")
+     + '<section class="sec"><div class="wrap"><div class="team">%s</div></div></section>' % tc
+     + sec("<h2>About the founder</h2><p>The founder Dr Ben Lane has spent two decades working in technology and decarbonisation, with particular focus on the electrification of transport.</p><p>At Zapmap, which he co-founded in 2010, Ben served as CTO and helped scale the company from startup to Series A, building the UK's leading EV charging platform.</p><p>The combination of being a co-founder, successful fundraising, and managing established businesses means Ben has first-hand experience of the founder's journey from startup to scale-up.</p>" + btn("/free-session/", "Book a free intro session"), "ben-lane-portrait.jpg", "Dr Ben Lane"))
 
 # ---- Press Start
-page("press-start/", "Press Start! | Climate Create",
-     "Four weekly online workshops for early-stage founders with an idea. Limited to 8 seats per group.",
-     hero("Press Start!", "Four weekly online workshops for early-stage founders with an idea. Limited to 8 seats per group.",
-          ("/press-start-sign-up/", "Sign up for Press Start!"))
-     + '<section><div class="wrap">' + cards([
-         ("1", "Start Here", "Problem, value map and early customers."),
-         ("2", "Build Smart", "MVP, roadmap and customer feedback."),
-         ("3", "Sell Smart", "Demand testing, turning learning into development, and willingness to pay."),
-         ("4", "Launch Ready", "Legal set-up and equity basics, funding sources, and an investor pitch checklist.")])
-     + "</div></section>", "images/press-start-1.jpg")
+PS_CTA = "<p>Ready to Press Start!? Secure your place for the next cohort.</p>" + btn("/press-start-sign-up/", "Sign up for Press Start!")
+PS_INTRO = "<p>Four weekly online workshops for early-stage founders who have an idea and the drive to do something about it, but aren't sure where to begin.</p><p>Each session is practical and focused, covering idea validation and value proposition through to MVP and customer development. Limited places with 8 seats per group.</p>"
+page("press-start/", "Press Start | Climate Create", "Four weekly online workshops for early-stage founders with an idea. Limited to 8 seats per group.",
+     sec("<h1>Press Start!</h1>" + PS_INTRO + "<p>Ready to Press Start!? Secure your place for the next cohort.</p>" + btn("/press-start-sign-up/", "Sign up for Press Start!"), "press-start-1.jpg", "The journey is on neon sign")
+     + sec("<h2>What we'll cover...</h2>" + sessions([
+         ("Session 1: Start Here &mdash; Getting clarity on your idea", ["Problem solved: Whose problem are you solving?", "Value map: Creating a company value proposition", "Customer is King: Engage with early customers"]),
+         ("Session 2: Build Smart &mdash; Developing your first MVP", ["Less is more: Design and build your first MVP", "Look ahead: Creating a road map for development", "Keep it real: Getting early customer feedback"]),
+         ("Session 3: Sell Smart &mdash; Customer development and validation", ["Market ready? Test demand with real prospects", "Change is good: Turn learning into development", "What's it worth? Customers' willingness to pay"]),
+         ("Session 4: Launch Ready &mdash; Company set-up and funding", ["Keep it legal: Articles, agreements and equity basics", "Pay the bills: Funding sources (grants, angels, VCs)", "Investor-ready: Checklist for making a successful pitch"])])
+         + PS_CTA, "press-start-2.jpg", "A founders workshop in progress"), "images/press-start-1.jpg")
 
 # ---- Founder Focus
-page("founder-focus/", "Founder Focus | Climate Create",
-     "Four weekly one-to-one sessions for early-stage founders, starting with a free exploratory session.",
-     hero("Founder Focus", "Four weekly one-to-one sessions for early-stage founders. Start with a free exploratory session; the four follow-on sessions are priced on request.")
-     + '<section><div class="wrap">' + cards([
-         ("1", "You, the Founder", "Purpose, strengths and leadership style."),
-         ("2", "Product-Market Fit", "The problem, critical product analysis and the early market."),
-         ("3", "Getting Business-like", "Value proposition, business model and funding readiness."),
-         ("4", "Journey On!", "Founder roadmap, support networks and next-quarter priorities.")])
-     + '</div></section><section><div class="wrap narrow center"><h2>Ready to Focus?</h2><p>Book your free exploratory session.</p><p><a class="btn" href="/contact/">Sign up</a></p></div></section>',
-     "images/founder-focus-2.jpg")
+FF_CTA = "<p>Ready to Focus? Book your free exploratory session.</p>" + btn("/contact/", "Sign up for Founder Focus")
+page("founder-focus/", "Founder Focus | Climate Create", "Four weekly one-to-one sessions for early-stage founders, starting with a free exploratory session.",
+     sec("<h1>Founder Focus</h1><p>Four weekly one-to-one sessions for founders in the early stages of the entrepreneurial journey who want individually tailored support rather than a group setting.</p><p>Each session is designed around you: your idea, your market, your challenges, your vision. Together we'll work through the foundations of building a business around your innovation.</p><p>No obligation. Start with a free exploratory session. Pricing for four follow-on sessions available on request.</p>" + FF_CTA, "founder-focus-1.png", "Founder Focus")
+     + sec("<h2>What we'll explore...</h2>" + sessions([
+         ("Session 1: You, the Founder &mdash; Clarity and confidence", ["Crystal clear: Getting clarity on your purpose", "Super-power: Understanding your unique strengths", "Style council: Revealing your leadership style"]),
+         ("Session 2: Product-Market Fit &mdash; Testing your product", ["Seeking solutions: Whose problem are you solving?", "Stress test: Critical analysis of your initial product", "Cultivating customers: Learning with your early market"]),
+         ("Session 3: Getting Business-like &mdash; Set up for success", ["Value validation: Crafting a compelling value proposition", "Money mechanics: Refining your business model", "Pitch perfect: Funding options and readiness assessment"]),
+         ("Session 4: Journey On! &mdash; Strategy and support", ["Way ahead: Map your personal founder roadmap", "Not alone: Build your support networks and resources", "Next steps: Identify the top priorities for the next quarter"])])
+         + FF_CTA, "founder-focus-2.jpg", "A founder meeting"), "images/founder-focus-2.jpg")
 
 # ---- Reviews
 page("reviews/", "Reviews | Climate Create", "What founders say about working with Climate Create.",
-     '''<section class="hero"><div class="wrap"><h1>Reviews</h1></div></section>
-<section><div class="wrap narrow">
-<blockquote class="card"><p>Ben's advice is sharp and practical: documentation, challenging our ideas and the roadmap, and he is available for urgent questions.</p><cite>Aniket Lunagariya, Founder, Sixth Lab</cite></blockquote>
-<blockquote class="card"><p>Ben helped us find our purpose and reach market sooner.</p><cite>Edward Chinn, Founder, Kintara</cite></blockquote>
-<p class="center"><a class="btn" href="/contact/">Get in touch</a></p></div></section>''', "images/reviews.jpg")
+     sec("""<h1>Client reviews</h1>
+<p class="quote">"Ben's advice has been consistently sharp and practical. From improving documentation and challenging new ideas to helping refine the roadmap, his input has been very on point. He also makes himself available whenever urgent questions come up, which is extremely valuable when building something at an early stage.</p>
+<p class="quote">"What I appreciate most is that his guidance is not only strategic but also thoughtful and balanced. He encourages clarity of thinking, asks the right questions, and helps ensure that decisions are grounded in both vision and practicality."</p>
+<p class="cite">Aniket Lunagariya, Founder, Sixth Lab</p>
+<p class="quote">"Ben has been instrumental in helping Kintara find its true purpose and where it can make the biggest positive impact in the world. His approach is analytical and clear-headed (but very human) drawing on a remarkable breadth of experience across sustainability, tech and entrepreneurship. He's saved us so much time getting to market and helped us have more impact, sooner."</p>
+<p class="cite">Edward Chinn, Founder, Kintara</p>"""
+         + btn("/contact/", "Get in touch"), "reviews.jpg", "A founder at work"), "images/reviews.jpg")
 
 # ---- Forms (Web3Forms)
-KEY = "YOUR_WEB3FORMS_ACCESS_KEY"
 SCRIPT = """<script>
 document.querySelectorAll('[data-form]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.form-msg'),b=f.querySelector('button');b.disabled=true;m.textContent='Sending...';
 fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){if(d.success){f.reset();m.textContent='Thank you for contacting Climate Create. We will get back to you shortly.'}else throw 0}).catch(function(){m.textContent='There was an error submitting your message. Please try again.'}).finally(function(){b.disabled=false})})});
@@ -130,32 +126,41 @@ fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormD
 
 
 def form(ps_only):
-    chk = '<label class="check"><input type="checkbox" name="Press Start signup" value="Yes"%s> Sign me up for Press Start!</label>' % (" checked" if ps_only else "")
+    ps = '<label class="check"><input type="checkbox" name="Press Start signup" value="Yes"%s> Sign me up for Press Start!</label>' % (" checked" if ps_only else "")
     ff = "" if ps_only else '<label class="check"><input type="checkbox" name="Founder Focus signup" value="Yes"> Sign me up for Founder Focus</label>'
     subj = "Climate Create: Press Start sign-up" if ps_only else "Climate Create: website enquiry"
-    return f"""<form class="form-card" action="https://api.web3forms.com/submit" method="POST" data-form>
+    return f"""<form class="form" action="https://api.web3forms.com/submit" method="POST" data-form>
 <input type="hidden" name="access_key" value="{KEY}">
 <input type="hidden" name="subject" value="{subj}">
 <input type="hidden" name="from_name" value="Climate Create website">
 <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
-<label>Name *<input name="name" required autocomplete="name"></label>
-<label>E-mail *<input type="email" name="email" required autocomplete="email"></label>
-<label>Message<textarea name="message" rows="5"></textarea></label>
-{chk}{ff}
-<button class="btn" type="submit">Send</button>
+<label>Name*<input name="name" required autocomplete="name"></label>
+<label>E-mail*<input type="email" name="email" required autocomplete="email"></label>
+<label>Message<textarea name="message" rows="6"></textarea></label>
+{ps}{ff}
+<p class="req">* Indicates required fields</p>
+<button class="btn send" type="submit">Send</button>
 <p class="form-msg" role="status" aria-live="polite"></p>
 </form>{SCRIPT}"""
 
 
-page("press-start-sign-up/", "Press Start! sign up | Climate Create", "Sign up for the Press Start! founding cohort.",
-     hero("Sign up for Press Start!", "Four weekly online workshops for early-stage founders with an idea. Limited to 8 seats per group. Founding cohort rate: &pound;599 + VAT. Get in touch for the next cohort dates.")
-     + '<section><div class="wrap narrow">' + form(True) + "</div></section>")
+def formrow(txt, ps_only):
+    return '<section class="sec"><div class="wrap"><div class="row form-row"><div class="txt">%s</div><div>%s</div></div></div></section>' % (txt, form(ps_only))
+
+
 page("contact/", "Contact | Climate Create", "Get in touch with Climate Create, or book a free 30-minute session.",
-     hero("Get in touch", "Founders driven by positive impact: get in touch, or book a free 30-minute session.", (CAL, "Book free session"))
-     + '<section><div class="wrap narrow">' + form(False) + "</div></section>")
-page("free-session/", "Free intro session | Climate Create", "Book a free 30-minute intro session with Climate Create.",
-     hero("Book a free intro session", "Thirty minutes to talk through where your startup is and where it needs to go.", (CAL, "Book free session")),
-     "images/free-session.jpg")
+     formrow("""<h1>Get in touch</h1><p>Send us a message when you are ready to start your entrepreneurial journey.</p>
+<p>We are always open to meet with founders who are driven by creating positive impact within a business context.</p>
+<p><a href="/press-start-sign-up/">Ready to Press Start!?</a> Secure your place for the next cohort.</p>
+<p><a href="/founder-focus/">Ready to Focus?</a> Book now for Founder Focus one-to-one sessions.</p>
+<p><a href="%s">Book your free session</a> to discuss your objectives and learn more about our services.</p>""" % CAL + btn(CAL, "Book free session"), False))
+page("press-start-sign-up/", "Press Start sign up | Climate Create", "Sign up for Press Start!",
+     formrow("<h1>Sign up to Press Start!</h1>" + PS_INTRO + "<p>Press Start! is currently available at the founding cohort discounted price of &pound;599+VAT.</p><p>Ready to Press Start!? Secure your place for the next online group sessions. Get in touch for the next start date.</p>" + btn("/press-start/", "More info about Press Start!"), True))
+
+# ---- Free session
+page("free-session/", "Free session | Climate Create", "Book a free 30-minute consultancy session.",
+     sec("<h1>Book a free session</h1><p>I offer free 30-minute consultancy sessions so we can discuss your startup objectives and you can decide whether I can support you on your journey.</p><p>Click on the image to the right or the button below to set up a free consultancy meeting. I'm always open to a conversation... select a date and time that best suits your schedule.</p>" + btn(CAL + "/", "Book a free session"), "free-session.jpg", "Book a free session")
+     + sec("<h2>Hire me as a Fractional CXO</h2><p>One option I offer is to hire me as a Fractional CXO with the role fully dependent on your needs:</p><ul><li>Fractional CEO to help define your startup's vision, set strategic goals and represent the company to stakeholders.</li><li>Fractional COO to build lasting internal processes to boost performance, streamline delivery and optimise your team.</li><li>Fractional CTO to provide strategic technology leadership from platform development to product strategy.</li></ul><p>Click on the button below to book a meeting and discuss how a Fractional CXO might best support your startup.</p>" + btn(CAL, "Book a meeting"), "fractional-cxo.webp", "Fractional CXO", "left"), "images/free-session.jpg")
 
 # ---- Privacy (text carried over verbatim from the old site)
 lines = [l.strip().replace("�", "") for l in (ROOT / "_src" / "privacy.txt").read_text(encoding="utf8").splitlines() if l.strip()][1:]
@@ -164,10 +169,10 @@ for l in lines:
     e = html.escape(l)
     parts.append("<h2>%s</h2>" % (e.title() if l.isupper() else e) if (l.isupper() or l.startswith("CLIMATE CREATE LIMITED")) else "<p>%s</p>" % e)
 page("privacy/", "Privacy policy | Climate Create", "How Climate Create collects and processes your personal data.",
-     '<section class="hero"><div class="wrap"><h1>Privacy policy</h1></div></section><section><div class="wrap narrow prose">' + "\n".join(parts) + "</div></section>")
+     '<section class="sec"><div class="wrap"><div class="txt prose" style="max-width:760px"><h1>Privacy policy</h1>' + "\n".join(parts) + "</div></div></section>")
 
-# ---- sitemap / robots
-urls = [""] + [u for u, _ in NAV] + ["press-start-sign-up/", "free-session/"]
+# ---- sitemap / robots / 404
+urls = [""] + [u for u, _ in NAV] + ["privacy/", "press-start-sign-up/", "free-session/"]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                   + "".join("<url><loc>%s/%s</loc></url>\n" % (SITE, u) for u in urls) + "</urlset>\n", encoding="utf8")
 (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE, encoding="utf8")
