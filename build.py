@@ -6,7 +6,7 @@ CAL = "https://calendly.com/benlane-climatecreate/30min"
 NAV = [("about-us/", "About us"), ("press-start/", "Press Start!"), ("founder-focus/", "Founder Focus"),
        ("reviews/", "Reviews"), ("contact/", "Contact")]
 FOOT = [("", "Home")] + NAV + [("privacy/", "Privacy")]
-KEY = "YOUR_WEB3FORMS_ACCESS_KEY"
+KEY = "24752f09-60e7-4968-8e21-37fb272766d1"
 
 
 def page(path, title, desc, body, og="images/home-1.jpg"):
