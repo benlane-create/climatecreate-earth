@@ -62,10 +62,10 @@ def sec(txt, img=None, alt="", side="right"):
     return '<section class="sec"><div class="wrap"><div class="row %s">%s%s</div></div></section>' % (cls, im + t if side == "left" else t + im, "")
 
 
-def sessions(items):
+def sessions(items, bold=False):
     out = ""
     for head, bullets in items:
-        out += "<p>%s</p><ul>%s</ul>" % (head, "".join("<li>%s</li>" % b for b in bullets))
+        out += "<p%s>%s</p><ul>%s</ul>" % (' class="bold"' if bold else "", head, "".join("<li>%s</li>" % b for b in bullets))
     return out
 
 
@@ -101,7 +101,7 @@ page("press-start/", "Press Start | Climate Create", "Four weekly online worksho
 FF_CTA = "<p>Ready to Focus? Book your free exploratory session.</p>" + btn("/contact/", "Sign up for Founder Focus")
 page("founder-focus/", "Founder Focus | Climate Create", "Four weekly one-to-one sessions for early-stage founders, starting with a free exploratory session.",
      sec("<h1>Founder Focus</h1><p>Four weekly one-to-one sessions for founders in the early stages of the entrepreneurial journey who want individually tailored support rather than a group setting.</p><p>Each session is designed around you: your idea, your market, your challenges, your vision. Together we'll work through the foundations of building a business around your innovation.</p><p>No obligation. Start with a free exploratory session. Pricing for four follow-on sessions available on request.</p>" + FF_CTA, "founder-focus-1.png", "Founder Focus")
-     + sec("<h2>What we'll explore...</h2>" + sessions([
+     + sec("<h2>What we'll explore...</h2>" + sessions(bold=True, items=[
          ("Session 1: You, the Founder &mdash; Clarity and confidence", ["Crystal clear: Getting clarity on your purpose", "Super-power: Understanding your unique strengths", "Style council: Revealing your leadership style"]),
          ("Session 2: Product-Market Fit &mdash; Testing your product", ["Seeking solutions: Whose problem are you solving?", "Stress test: Critical analysis of your initial product", "Cultivating customers: Learning with your early market"]),
          ("Session 3: Getting Business-like &mdash; Set up for success", ["Value validation: Crafting a compelling value proposition", "Money mechanics: Refining your business model", "Pitch perfect: Funding options and readiness assessment"]),
@@ -111,12 +111,12 @@ page("founder-focus/", "Founder Focus | Climate Create", "Four weekly one-to-one
 # ---- Reviews
 page("reviews/", "Reviews | Climate Create", "What founders say about working with Climate Create.",
      sec("""<h1>Client reviews</h1>
-<p class="quote">"Ben's advice has been consistently sharp and practical. From improving documentation and challenging new ideas to helping refine the roadmap, his input has been very on point. He also makes himself available whenever urgent questions come up, which is extremely valuable when building something at an early stage.</p>
-<p class="quote">"What I appreciate most is that his guidance is not only strategic but also thoughtful and balanced. He encourages clarity of thinking, asks the right questions, and helps ensure that decisions are grounded in both vision and practicality."</p>
-<p class="cite">Aniket Lunagariya, Founder, Sixth Lab</p>
-<p class="quote">"Ben has been instrumental in helping Kintara find its true purpose and where it can make the biggest positive impact in the world. His approach is analytical and clear-headed (but very human) drawing on a remarkable breadth of experience across sustainability, tech and entrepreneurship. He's saved us so much time getting to market and helped us have more impact, sooner."</p>
+<p class="quote"><em>"Ben's advice has been consistently sharp and practical. From improving documentation and challenging new ideas to helping refine the roadmap, his input has been very on point. He also makes himself available whenever urgent questions come up, which is extremely valuable when building something at an early stage.</em></p>
+<p class="quote"><em>"What I appreciate most is that his guidance is not only strategic but also thoughtful and balanced. He encourages clarity of thinking, asks the right questions, and helps ensure that decisions are grounded in both vision and practicality."</em></p>
+<p class="cite gap">Aniket Lunagariya, Founder, Sixth Lab</p>
+<p class="quote"><em>"Ben has been instrumental in helping Kintara find its true purpose and where it can make the biggest positive impact in the world. His approach is analytical and clear-headed (but very human) drawing on a remarkable breadth of experience across sustainability, tech and entrepreneurship. He's saved us so much time getting to market and helped us have more impact, sooner."</em></p>
 <p class="cite">Edward Chinn, Founder, Kintara</p>"""
-         + btn("/contact/", "Get in touch"), "reviews.jpg", "A founder at work"), "images/reviews.jpg")
+         + btn("/contact/", "Get in touch"), "reviews.jpg", "A founder at work").replace("class=\"row ", "class=\"row top ", 1), "images/reviews.jpg")
 
 # ---- Forms (Web3Forms)
 SCRIPT = """<script>
@@ -160,7 +160,7 @@ page("press-start-sign-up/", "Press Start sign up | Climate Create", "Sign up fo
 # ---- Free session
 page("free-session/", "Free session | Climate Create", "Book a free 30-minute consultancy session.",
      sec("<h1>Book a free session</h1><p>I offer free 30-minute consultancy sessions so we can discuss your startup objectives and you can decide whether I can support you on your journey.</p><p>Click on the image to the right or the button below to set up a free consultancy meeting. I'm always open to a conversation... select a date and time that best suits your schedule.</p>" + btn(CAL + "/", "Book a free session"), "free-session.jpg", "Book a free session")
-     + sec("<h2>Hire me as a Fractional CXO</h2><p>One option I offer is to hire me as a Fractional CXO with the role fully dependent on your needs:</p><ul><li>Fractional CEO to help define your startup's vision, set strategic goals and represent the company to stakeholders.</li><li>Fractional COO to build lasting internal processes to boost performance, streamline delivery and optimise your team.</li><li>Fractional CTO to provide strategic technology leadership from platform development to product strategy.</li></ul><p>Click on the button below to book a meeting and discuss how a Fractional CXO might best support your startup.</p>" + btn(CAL, "Book a meeting"), "fractional-cxo.webp", "Fractional CXO", "left"), "images/free-session.jpg")
+     + sec("<h2>Hire me as a Fractional CXO</h2><p>One option I offer is to hire me as a Fractional CXO with the role fully dependent on your needs:</p><ul><li><u>Fractional CEO</u> to help define your startup's vision, set strategic goals and represent the company to stakeholders.</li><li><u>Fractional COO</u> to build lasting internal processes to boost performance, streamline delivery and optimise your team.</li><li><u>Fractional CTO</u> to provide strategic technology leadership from platform development to product strategy.</li></ul><p>Click on the button below to book a meeting and discuss how a Fractional CXO might best support your startup.</p>" + btn(CAL, "Book a meeting"), "fractional-cxo.webp", "Fractional CXO", "left"), "images/free-session.jpg")
 
 # ---- Privacy (text carried over verbatim from the old site)
 lines = [l.strip().replace("�", "") for l in (ROOT / "_src" / "privacy.txt").read_text(encoding="utf8").splitlines() if l.strip()][1:]
